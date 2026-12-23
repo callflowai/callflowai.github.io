@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CallFlow AI</title>
+<meta name="description" content="An AI receptionist for independent dental offices around Chicago. It answers after-hours and missed calls and books into your Google Calendar. Free for 30 days, then $199 a month.">
+<meta property="og:title" content="CallFlow AI: your dental office's phone, answered after hours"><meta property="og:description" content="Hear it now: (312) 872-8788. Free for 30 days, then $199 a month.">
+<meta property="og:image" content="https://callflowai.github.io/og.jpg"><meta property="og:url" content="https://callflowai.github.io/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a2630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3d46'/%3E%3Cpath d='M10 8l4 1 1 5-2 2a12 12 0 005 5l2-2 5 1 1 4c-9 3-19-7-16-16z' fill='%23ffcf87'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0c2a30;--night:#0a2630;--deep:#0f3d46;--brick:#a93f2b;--lamp:#ffcf87;--snow:#f1f6f7;--soft:#4b666b;--line:#cfdcdd;--head:Jost,Futura,"Avenir Next",sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.07;margin:0;text-wrap:balance}h2{font-size:clamp(32px,4.2vw,50px);max-width:17em}h3{font-size:23px;line-height:1.2}p{margin:0}a{color:inherit}
+.w{max-width:1200px;margin:auto}.band{padding:clamp(60px,8vw,116px) max(5vw,20px)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:3px}.hero a:focus-visible,.how a:focus-visible{outline-color:#fff}
+
+/* night */
+.hero{position:relative;background:linear-gradient(#0a2630,#12444f 38%,#54586a 66%,#c98270 86%,#f0b48f);color:#fff;overflow:hidden;min-height:clamp(680px,94vh,900px)}
+.hero>svg,.hero>canvas{position:absolute;inset:0;width:100%;height:100%}.hero>canvas{pointer-events:none}
+nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(5vw,20px)}
+nav b{font:600 22px var(--head)}nav div{display:flex;gap:28px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.top{position:relative;z-index:2;padding:clamp(28px,5.4vh,72px) max(5vw,20px) 0}.top>*{max-width:560px}
+h1{font-size:clamp(40px,4.9vw,66px);letter-spacing:-.012em}h1 span{display:block}
+.top p{font-size:clamp(18px,1.55vw,21px);max-width:26em;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:10px 26px 10px 20px;border-radius:999px;background:var(--lamp);color:#2b1a08;font:600 20px var(--head);text-decoration:none;box-shadow:0 5px 0 #d79a4c;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #d79a4c}.btn svg{width:26px}
+.sign{display:flex;margin-top:24px;background:#fff;border-radius:999px;padding:5px;max-width:430px!important}.sign input{flex:1;border:0;background:none;color:var(--ink);font:500 17px Figtree,system-ui,sans-serif;padding:0 8px 0 20px;min-height:46px;outline:0}.sign input::placeholder{color:#55696d;opacity:1}.sign:focus-within{box-shadow:0 0 0 3px var(--lamp)}.sign button{border:0;border-radius:999px;background:var(--deep);color:#fff;font:600 17px var(--head);padding:0 20px;min-height:46px;cursor:pointer;white-space:nowrap}.sign button:hover{background:#17606d}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.train{animation:go 34s linear -11s infinite}@keyframes go{from{transform:translateX(-660px)}to{transform:translateX(1500px)}}
+.ring path{animation:ring 1.8s ease-in-out infinite}.ring path:nth-child(even){animation-delay:.25s}@keyframes ring{0%,100%{opacity:.25}45%{opacity:1}}
+.night{--b1:#8f3a2b;--b2:#5f241c;--b3:#7a2f23;--w:#23404a;--lit:#ffc877;--gl:#ffd694;--ring:#a93f2b;--dr:#1d5560}
+.morn{--b1:#c0533c;--b2:#83311f;--b3:#a5432f;--w:#a9d3dc;--lit:#a9d3dc;--gl:#dff1f2;--ring:transparent;--dr:#2a7a86}
+
+/* sample calls */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}.tabs button{font:600 17px var(--head);color:var(--ink);background:#fff;border:2px solid var(--deep);border-radius:999px;min-height:48px;padding:6px 22px;cursor:pointer}.tabs button:hover{background:var(--snow)}.tabs [aria-pressed=true]{background:var(--deep);color:#fff}
+.call{background:linear-gradient(#dfeaec,#f1f6f7 90px,#fff 60%)}
+.stage{display:grid;grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:clamp(36px,7vw,104px);margin-top:38px;align-items:center}
+.phone{background:#101c20;border-radius:46px;padding:13px;box-shadow:inset 0 0 0 2px #34474d,18px 22px 0 #cfdfe2}
+.scr{background:linear-gradient(#0f3d46,#0a2a32);border-radius:34px;padding:18px 16px 22px;color:#fff;min-height:590px;display:flex;flex-direction:column}
+.scr header{text-align:center;padding:6px 0 14px}.scr header b{display:block;font:600 21px var(--head)}.scr header span{font-size:15px;color:#bcd3d6}
+.wave{display:flex;justify-content:center;align-items:center;gap:4px;height:38px;margin-bottom:14px}.wave i{width:4px;height:100%;border-radius:2px;background:var(--lamp);transform:scaleY(var(--h));animation:wv 1.3s ease-in-out infinite alternate}@keyframes wv{to{transform:scaleY(calc(1.12 - var(--h)))}}
+.talk{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:16px;line-height:1.4}.talk li{max-width:86%;padding:10px 14px;border-radius:17px 17px 17px 5px;background:#fff;color:var(--ink);width:fit-content}.talk .p{justify-self:end;background:var(--lamp);color:#2b1a08;border-radius:17px 17px 5px}
+.play li,.play .new,.play .none{animation:in .35s both;animation-delay:calc(var(--i)*.28s)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.cal{background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line),14px 16px 0 #e3edee;overflow:hidden}
+.cal header{display:flex;align-items:center;gap:16px;padding:16px 22px;background:var(--brick);color:#fff}.cal header b{font:600 25px var(--head)}.cal header span{margin-left:auto;font-size:15px}
+.cal>div{display:grid;grid-template-columns:76px minmax(0,1fr);min-height:66px;border-top:1px solid #e2eaeb}.cal time{padding:11px 0 0 22px;color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}.cal .e{margin:6px 10px 6px 0;padding:8px 14px;border-radius:8px;background:#e6eeee;font-size:15px;align-self:stretch;display:flex;align-items:center}.cal .new{background:var(--deep);color:#fff;font-weight:600;font-size:16px;gap:10px}.cal .new svg{width:22px;flex:none}
+.cap{margin-top:34px;font:600 clamp(21px,2vw,25px)/1.3 var(--head);max-width:24em}.note{color:var(--soft);font-size:15px;margin-top:10px}
+
+/* how */
+.how{background:var(--deep);color:#fff;position:relative}.how .w{position:relative}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,48px);margin-top:48px;position:relative}.three svg.pic{display:block;width:100%;border-radius:18px;margin-bottom:22px;position:relative}.three p{margin-top:8px;color:#d9e8ea}
+#cord{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--lamp);stroke-width:4;stroke-linecap:round}
+
+/* price */
+.price{background:var(--brick);color:#fff;overflow:hidden}.price .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(40px,7vw,96px);align-items:center}
+.price ul{margin:28px 0 0;padding:0;list-style:none}.price li{padding:13px 0;border-top:1px solid #ffffff52}
+.card{background:#fffaf0;color:var(--ink);border-radius:16px;padding:clamp(22px,3vw,38px);transform:rotate(2.2deg);box-shadow:-16px 20px 0 #7d2c1d;position:relative}
+.card header{display:flex;align-items:center;gap:12px;font:600 20px var(--head);color:var(--deep);padding-bottom:16px;border-bottom:2px solid var(--deep)}.card header svg{width:34px}
+.card dl{margin:0}.card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px 0;border-bottom:1px dashed #b9a88b}.card dt{font-size:18px}.card dd{margin:0;font:600 clamp(48px,6.4vw,82px)/1 var(--head);letter-spacing:-.02em}.card dl+p{margin-top:18px}
+
+/* questions */
+.faq .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px)}
+details{border-top:2px solid var(--deep)}details:last-child{border-bottom:2px solid var(--deep)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;font:600 21px/1.3 var(--head);padding:18px 0}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:13px;height:13px;border:solid var(--brick);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}details p{max-width:42em;padding-bottom:22px}
+
+/* morning */
+footer{position:relative;overflow:hidden;background:linear-gradient(#8fcbd8,#cfe6e2 45%,#ffe1b8 80%);min-height:800px}footer>svg{position:absolute;inset:0;width:100%;height:100%}
+footer .t{position:relative;z-index:1;padding:clamp(56px,7vw,96px) max(5vw,20px) 0}footer .t>*{max-width:540px}footer .big{display:block;width:max-content;font:600 clamp(38px,4.6vw,62px)/1.1 var(--head);text-decoration:none;margin:20px 0 10px}footer .big:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}footer .t div{margin-top:26px}
+@media(max-width:1180px){.hero,footer{min-height:0;display:flex;flex-direction:column}.hero nav{order:0}.hero .top{order:1}.hero>svg{order:2}.hero>svg,footer>svg{position:relative;display:block;flex:none;height:clamp(400px,54vw,600px);margin-top:-60px}.top>*{max-width:640px}.moon{display:none}}
+@media(max-width:860px){.stage,.three,.price .w,.faq .w{grid-template-columns:minmax(0,1fr)}nav div a:not(:last-child),#cord{display:none}.phone{max-width:400px;box-shadow:inset 0 0 0 2px #34474d,10px 12px 0 #cfdfe2}.scr{min-height:0}.card{margin-inline:6px 14px}.three{gap:44px}}
+@media(max-width:480px){.btn{font-size:18px;padding:10px 20px 10px 16px;gap:9px;white-space:nowrap}.sign button{padding:0 15px;font-size:16px}.sign input{padding-left:16px;font-size:16px}.tabs button{padding:6px 17px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.train{transform:translateX(120px)}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="spill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffc877" stop-opacity=".85"/><stop offset="1" stop-color="#ffc877" stop-opacity="0"/></linearGradient>
+<linearGradient id="cone" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff4d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff4d8" stop-opacity="0"/></linearGradient>
+<pattern id="bk" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 .5h36M0 10.5h36M8 0v10M26 10v10" stroke="#000" stroke-opacity=".22" fill="none"/></pattern>
+<pattern id="aw" x="34" y="240" width="68" height="52" patternUnits="userSpaceOnUse"><path d="M0 0h34v32a17 13 0 01-34 0z" fill="#0f5663"/><path d="M34 0h34v32a17 13 0 01-34 0z" fill="#fff"/><path d="M0 0h68v7H0z" fill="#000" opacity=".16"/></pattern>
+<path id="tooth" d="M-13-13c5-5 10-1 13-1s8-4 13 1c5 6 1 15-1 19-2 6-2 14-6 14s-2-11-6-11-2 11-6 11-4-8-6-14c-2-4-6-13-1-19z"/>
+<clipPath id="shop"><rect x="56" y="268" width="260" height="146"/></clipPath>
+<g id="b">
+ <path d="M20 40h530v410H20z" style="fill:var(--b1)"/><path d="M20 40h530v410H20z" fill="url(#bk)"/><path d="M482 40h68v410h-68z" opacity=".2"/>
+ <path d="M8 26h554v20H8z" style="fill:var(--b2)"/><path d="M26 46h14v12H26zM74 46h14v12H74zM122 46h14v12h-14zM170 46h14v12h-14zM218 46h14v12h-14zM266 46h14v12h-14zM314 46h14v12h-14zM362 46h14v12h-14zM410 46h14v12h-14zM458 46h14v12h-14zM506 46h14v12h-14z" style="fill:var(--b2)"/>
+ <path d="M4 27c4-15 60-18 110-15s96-8 160-3 118-6 170-2 118-2 122 20z" fill="#fff"/><path d="M4 27c60-6 200 2 290-2s200 0 272 2z" fill="#d5e4e8"/>
+ <g style="fill:var(--b3)"><path d="M48 96c6-22 80-22 86 0zM158 96c6-22 80-22 86 0zM268 96c6-22 80-22 86 0zM378 96c6-22 80-22 86 0z"/></g>
+ <g style="fill:var(--w)"><path d="M56 176v-74c8-14 62-14 70 0v74zM276 176v-74c8-14 62-14 70 0v74zM386 176v-74c8-14 62-14 70 0v74z"/><path d="M166 176v-74c8-14 62-14 70 0v74z" style="fill:var(--lit)"/></g>
+ <path d="M212 176c-2-18 4-30 12-34 4 12 2 24-2 34zM206 176c0-12-6-18-12-20 0 10 4 16 6 20z" fill="#2c5a4a"/>
+ <path d="M91 92v84M56 134h70M201 92v84M166 134h70M311 92v84M276 134h70M421 92v84M386 134h70" stroke="#f4ead9" stroke-width="4" fill="none"/>
+ <path d="M50 176h82v8H50zM160 176h82v8h-82zM270 176h82v8h-82zM380 176h82v8h-82z" fill="#fff"/>
+ <path d="M44 262h284v164H44z" fill="#2a1512"/><g clip-path="url(#shop)"><path d="M56 268h260v146H56z" style="fill:var(--gl)"/>
+  <path d="M56 392h260v22H56z" fill="#b57743"/><path d="M196 268v24" stroke="#2a1512" stroke-width="3"/><path d="M176 304c0-18 40-18 40 0z" fill="#0f5663"/><path d="M178 304h36l44 90H134z" fill="url(#cone)"/>
+  <path d="M76 306h46v52H76z" fill="#fff"/><path d="M76 306h46v13H76z" fill="#a93f2b"/><path d="M83 328h7M95 328h7M107 328h7M83 338h7M95 338h7M107 338h7M83 348h7M95 348h7" stroke="#8fa5a8" stroke-width="4"/>
+  <path d="M286 414v-44M286 384c-18-4-20-22-16-32 12 4 18 16 16 32zM286 378c14-6 18-22 12-34-12 6-14 20-12 34z" fill="#2c6a52" stroke="#2c6a52" stroke-width="2"/><path d="M274 392h24l-4 22h-16z" fill="#a93f2b"/>
+  <path d="M128 366h134v48H128z" fill="#8a4a2c"/><path d="M120 358h150v10H120z" fill="#5f2f1c"/><path d="M146 376h98v30h-98z" fill="#7a3f25"/>
+  <path d="M226 326h36v26h-36z" fill="#2b3a3f"/><path d="M230 330h28v18h-28z" fill="#8fc0c4"/><path d="M240 352h8v6h-8z" fill="#2b3a3f"/>
+  <path d="M164 344h50l8 14h-66z" fill="#152a30"/><path d="M158 334c0-13 62-13 62 0v8h-16v-6h-30v6h-16z" fill="#152a30"/><circle cx="189" cy="350" r="3.6" fill="#ff6a45"/>
+  <g class="ring" fill="none" stroke-width="4.5" stroke-linecap="round" style="stroke:var(--ring)"><path d="M150 328c-5-8-5-15 0-22"/><path d="M139 333c-10-12-10-24 0-34"/><path d="M228 322c5-7 5-13 0-19"/><path d="M239 326c10-12 10-22 0-32"/></g>
+  <path d="M56 268h60L56 372zM150 268h22L86 414H64z" fill="#fff" opacity=".16"/></g>
+ <path d="M352 262h104v188H352z" fill="#2a1512"/><path d="M362 272h84v172h-84z" style="fill:var(--dr)"/><path d="M372 284h64v112h-64z" style="fill:var(--gl)" opacity=".55"/><path d="M372 284h44l-44 70z" fill="#fff" opacity=".22"/><path d="M438 352h5v36h-5z" fill="#ffcf87"/><path d="M344 442h120v10H344z" fill="#c9d6d8"/>
+ <path d="M34 240h442v52H34z" fill="url(#aw)"/><path d="M28 198h454v44H28z" fill="#0f3d46"/><path d="M28 198h454v5H28z" fill="#2b6b77"/><text x="255" y="230" text-anchor="middle" fill="#fff" font-family="Jost,Futura,sans-serif" font-weight="600" font-size="28" letter-spacing="3" id="name">FAMILY DENTAL</text>
+ <path d="M24 199c50-9 120 2 200-3s190 4 262 2v3H24z" fill="#fff"/>
+ <path d="M20 128h-62" stroke="#1b2a30" stroke-width="6"/><path d="M-32 128v14M-4 128v14" stroke="#1b2a30" stroke-width="3"/><circle cx="-18" cy="172" r="32" fill="#0f3d46"/><circle cx="-18" cy="172" r="27" fill="#fff"/><use href="#tooth" x="-18" y="170" fill="#0f5663"/><path d="M-44 146c12-12 40-12 52 0-14-5-38-5-52 0z" fill="#fff"/>
+ <path d="M476 428h48l-5 24h-38z" fill="#0f3d46"/><path d="M500 356l26 40h-10l16 34h-64l16-34h-10z" fill="#2c6a52"/><path d="M500 356l14 22c-8 5-20 5-28 0zM484 396h32l6 12c-14 6-30 6-44 0z" fill="#fff"/>
+</g>
+<g id="tr"><g id="car"><path d="M0 10q0-10 10-10h136q10 0 10 10v42H0z" fill="#c5d0d4"/><path d="M0 34h156v7H0z" fill="#1f7fb5"/><path d="M8 52h140v5H8z" fill="#33434a"/><g style="fill:var(--lit)"><path d="M12 9h22v21H12zM60 9h22v21H60zM90 9h22v21H90z"/></g><path d="M40 8h14v44H40zM118 8h14v44h-14z" fill="#9fb0b6"/></g><use href="#car" x="160"/><use href="#car" x="320"/><use href="#car" x="480"/></g>
+<g id="el"><path d="M0 0h1440v11H0z"/><path d="M60 11h12v90H60zM250 11h12v90h-12zM440 11h12v90h-12zM630 11h12v90h-12zM820 11h12v90h-12zM1010 11h12v90h-12zM1200 11h12v90h-12zM1390 11h12v90h-12z"/><path d="M66 48L100 11M66 48L32 11M256 48l34-37M256 48l-34-37M446 48l34-37M446 48l-34-37M636 48l34-37M636 48l-34-37M1396 48l34-37M1396 48l-34-37" stroke="#1b2a35" stroke-width="5" fill="none"/></g>
+<g id="sky"><path d="M0 800V668h64v-34h58v62h40v-88h12v-30h8v30h42v64h54v-30h76v52h40v-66h64v36h70v-50h50v60h60v126z"/><path d="M1300 800V640h60v160z"/><path d="M668 800V566h14v-70h14v-62h48v62h12v70h14v234z"/><path d="M705 434v-68h5v68zM729 434v-56h5v56z"/><path d="M1346 800l20-352h50l24 352z"/><path d="M1376 448v-66h5v66zM1400 448v-54h5v54z"/></g>
+</defs></svg>
+
+<div class="hero night" id="hero">
+<svg viewBox="0 0 1440 860" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A brick dental office in Chicago on a snowy night. The door sign says closed, and the phone on the front desk is ringing.">
+<g class="moon"><circle cx="1236" cy="150" r="96" fill="#fdeccb" opacity=".06"/><circle cx="1236" cy="150" r="68" fill="#fdeccb" opacity=".09"/><circle cx="1236" cy="150" r="44" fill="#fdeccb"/><circle cx="1222" cy="140" r="8" fill="#ecd3a6"/><circle cx="1248" cy="164" r="11" fill="#ecd3a6"/><circle cx="1252" cy="132" r="5" fill="#ecd3a6"/></g>
+<use href="#sky" fill="#6f5a6b"/><g stroke="#8a6d78" stroke-width="3" fill="none"><path d="M1362 520l58 70M1424 520l-66 70M1356 600l70 80M1430 600l-78 80"/></g>
+<g transform="translate(0 645)"><g class="train"><use href="#tr"/></g></g><use href="#el" y="702" fill="#1b2a35"/>
+<g><path d="M508 792V704h236v88z" fill="#6d3a35"/><path d="M508 704h236v88H508z" fill="url(#bk)"/><path d="M490 706l44-62h184l44 62z" fill="#3b2c36"/><path d="M534 644h184l12 17c-60 6-150-4-208 0z" fill="#fff"/><path d="M598 706v-28h56v28z" fill="#4c3a45"/><path d="M590 680l36-26 36 26z" fill="#fff"/><path d="M612 684h28v18h-28z" fill="#ffc877"/><path d="M530 724h64v40h-64zM662 724h30v68h-30z" fill="#2c2029"/><path d="M534 728h26v32h-26zM564 728h26v32h-26z" fill="#ffc877"/><path d="M526 764h72v6h-72z" fill="#fff"/></g>
+<use href="#b" transform="translate(806 342)"/>
+<g transform="translate(1210 654)"><path d="M-22-6L0-24 22-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M-33-6h66v30h-66z" fill="#fff"/><text y="15" text-anchor="middle" font-family="Jost,Futura,sans-serif" font-weight="600" font-size="16" fill="#a93f2b">CLOSED</text></g>
+<path d="M0 792c160-14 300 4 470-4s330 4 520 0 300-6 450 2v70H0z" fill="#fff"/><path d="M0 826c240-18 470 8 760-4s460 0 680-6v44H0z" fill="#dfeaec"/><path d="M850 790h284l76 70H780z" fill="url(#spill)"/>
+<g transform="translate(-34 86)"><path d="M778 714V560h9v154z" fill="#101f25"/><path d="M782 564c0-32 44-32 44-6" fill="none" stroke="#101f25" stroke-width="8"/><path d="M808 556h36l9 17h-54z" fill="#101f25"/><path d="M806 573h40l34 140H772z" fill="url(#cone)" opacity=".34"/><path d="M806 556c8-9 32-9 40 0z" fill="#fff"/></g>
+</svg><canvas id="snow" aria-hidden="true"></canvas>
+<nav><b>CallFlow AI</b><div><a href="#call">Sample calls</a><a href="#how">How it works</a><a href="#price">Price</a></div></nav>
+<div class="top"><h1>The office is closed. <span>The phone still gets answered.</span></h1><p>An AI receptionist for independent dental offices around Chicago. It picks up the calls you can’t, and books them into your Google Calendar.</p>
+<a class="btn" href="tel:+13128728788"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6l5 1 1.500 6-2.500 2.500a14 14 0 006 6l2.500-2.500 6 1.500 1 5C18 29 4 15 9 6z" fill="#a93f2b"/></svg>Call the demo: (312) 872-8788</a><form class="sign" id="sign"><label class="sr" for="office">Your office’s name</label><input id="office" maxlength="32" autocomplete="organization" placeholder="Your office’s name"><button>Put it on the sign</button></form></div></div>
+
+<section class="band call" id="call"><div class="w"><h2>Three calls your voicemail would have taken</h2><div class="tabs" id="tabs" role="group" aria-label="Choose a sample call"></div>
+<div class="stage"><div class="phone"><div class="scr"><header><b id="who"></b><span id="when"></span></header><div class="wave" id="wave" aria-hidden="true"></div><ol class="talk" id="talk"></ol></div></div>
+<div><div class="cal" id="cal"></div><p class="cap" id="cap"></p><p class="note">Shortened sample calls with made-up patients.</p></div></div></div></section>
+
+<section class="band how" id="how"><div class="w"><h2>Your front desk keeps working the way it does now</h2><div class="three" id="three"><svg id="cord" aria-hidden="true"><path/></svg>
+<div><svg class="pic" viewBox="0 0 360 250" aria-hidden="true"><path d="M0 0h360v250H0z" fill="#ffcf87"/><path d="M0 186h360v64H0z" fill="#8a4a2c"/><path d="M0 186h360v10H0z" fill="#5f2f1c"/><circle cx="76" cy="72" r="42" fill="#0f3d46"/><circle cx="76" cy="72" r="34" fill="#fff"/><path d="M76 44v5M76 95v5M48 72h5M99 72h5" stroke="#8fa9ad" stroke-width="4" stroke-linecap="round"/><path d="M76 72L60 63M76 72l-7 20" stroke="#0f3d46" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="72" r="4.500" fill="#a93f2b"/><path d="M144 146h114l22 46H122z" fill="#a93f2b"/><path d="M122 192h158v8H122z" fill="#7d2c1d"/><path d="M126 128c0-34 150-34 150 0v18h-38v-16h-74v16h-38z" fill="#c25139"/><path d="M126 128c0-34 150-34 150 0-20-18-130-18-150 0z" fill="#dd7a60"/><circle cx="201" cy="168" r="17" fill="#fffaf0"/><circle cx="201" cy="168" r="6" fill="#a93f2b"/><g fill="none" stroke="#0f3d46" stroke-width="7" stroke-linecap="round"><path d="M292 112c8-12 8-26 0-38M312 122c14-20 14-38 0-58"/></g></svg><h3>Calls you miss come to us</h3><p>After hours, at lunch, or when the lines are busy. You choose when, and we help set up the forwarding.</p></div>
+<div><svg class="pic" viewBox="0 0 360 250" aria-hidden="true"><path d="M0 0h360v250H0z" fill="#dcebed"/><path d="M78 48h220v176H78z" fill="#a9c6cb"/><path d="M66 36h220v176H66z" fill="#fff"/><path d="M66 36h220v38H66z" fill="#a93f2b"/><path d="M104 24v24M248 24v24" stroke="#0f3d46" stroke-width="9" stroke-linecap="round"/><g fill="#dfe9ea"><path d="M84 90h40v28H84zM132 90h40v28h-40zM180 90h40v28h-40zM228 90h40v28h-40zM84 128h40v28H84zM180 128h40v28h-40zM228 128h40v28h-40zM84 166h40v28H84zM132 166h40v28h-40zM228 166h40v28h-40z"/></g><path d="M132 128h40v28h-40z" fill="#0f5663"/><path d="M180 166h40v28h-40z" fill="none" stroke="#a93f2b" stroke-width="3" stroke-dasharray="6 5"/><path d="M142 142l7 7 14-15" fill="none" stroke="#ffcf87" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>It finds an open time and books it</h3><p>It asks what they need and checks the Google Calendar you give it. Put in only the times you want filled.</p></div>
+<div><svg class="pic" viewBox="0 0 360 250" aria-hidden="true"><path d="M0 0h360v250H0z" fill="#f0b48f"/><circle cx="286" cy="104" r="52" fill="#fff1d0"/><path d="M0 178h360v72H0z" fill="#a93f2b"/><path d="M0 178h360v9H0z" fill="#7d2c1d"/><path d="M70 62h170v112H70z" fill="#152a30"/><path d="M80 72h150v92H80z" fill="#fff"/><path d="M80 72h150v16H80z" fill="#0f5663"/><path d="M92 98h126v14H92zM92 140h126v14H92z" fill="#dcebed"/><path d="M92 119h126v14H92z" fill="#ffcf87"/><path d="M50 174h210l14 14H36z" fill="#33505a"/><path d="M286 142h46v40c0 8-6 14-14 14h-18c-8 0-14-6-14-14z" fill="#fffaf0"/><path d="M332 152c20-2 20 28 0 26" fill="none" stroke="#fffaf0" stroke-width="7"/><path d="M286 142h46v8h-46z" fill="#6b3a22"/><path d="M300 130c-6-8 6-12 0-22M318 130c-6-8 6-12 0-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><h3>You see it in the morning</h3><p>The visit is on your calendar with the patient’s name and number. Your team confirms it like any other.</p></div></div></div></section>
+
+<section class="band price" id="price"><div class="w"><div><h2>Try it on your own missed calls first</h2><ul><li>No setup fee. We set it up for you</li><li>No card needed to start</li><li>400 minutes a month included, then 25¢ a minute</li><li>One local person sets it up and makes your changes</li></ul></div>
+<div class="card"><header><svg viewBox="-20 -20 40 44" aria-hidden="true"><use href="#tooth" fill="#0f5663"/></svg><span id="cardname">Your office and CallFlow AI</span></header><dl><div><dt>First 30 days</dt><dd>Free</dd></div><div><dt>Then, each month</dt><dd>$199</dd></div></dl><p>Per location, for any number of dentists. Month to month. The free days start with your first real call. $199 is for our first five offices, for as long as they stay. After that it’s $299.</p></div></div></section>
+
+<section class="band faq"><div class="w"><h2>Straight answers</h2><div>
+<details open><summary>Does it work with Dentrix, Eaglesoft or Open Dental?</summary><p>Not yet, and it can’t see that schedule. You give it a separate Google Calendar with only the times it may fill, and your team confirms each visit and moves it over. That’s why we suggest starting with after-hours calls only.</p></details>
+<details><summary>Are there other costs?</summary><p>For real patients the calendar has to be in a paid Google Workspace account. If you already have one, nothing extra. If not, Google charges about $7 a month per user, billed yearly.</p></details>
+<details><summary>Will patients know it’s an AI?</summary><p>Yes. It says so when it picks up, and again if anyone asks.</p></details>
+<details><summary>What if it’s an emergency?</summary><p>If someone can’t breathe or swallow, or won’t stop bleeding, it tells them to hang up and call 911. It never gives medical advice.</p></details>
+<details><summary>What about patient privacy?</summary><p>We sign privacy agreements with you before it takes a single call from a real patient. Your line is set up to keep no audio and no transcript. Basic call records, which can include the caller’s number, are kept briefly. The demo line does save a transcript, so use made-up details there.</p></details>
+<details><summary>What can’t it do?</summary><p>It doesn’t cancel or move visits, send texts, quote treatment prices or promise insurance coverage. It says so instead of guessing.</p><p>We’re new, too. You’d be one of our first offices, and you approve the test calls before any patient reaches it.</p></details></div></div></section>
+
+<footer class="morn"><div class="t"><h2>Good morning. You have a new patient at ten.</h2><a class="big" href="tel:+13128728788">(312) 872-8788</a><p>Call it like a patient would, or ask it to answer as your office. The demo is an AI and saves a written transcript, so please use a made-up name.</p><div>Zaid, CallFlow AI, Chicago area<br><a href="mailto:hello.callflowai@gmail.com">hello.callflowai@gmail.com</a></div></div>
+<svg viewBox="0 0 1440 860" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="The same dental office the next morning, with the sign turned to open and someone at the front desk.">
+<circle cx="640" cy="640" r="150" fill="#fff3d2" opacity=".55"/><circle cx="640" cy="640" r="92" fill="#fff3d2"/><use href="#sky" fill="#9dbfc4"/>
+<g transform="translate(60 645)"><use href="#tr"/></g><use href="#el" y="702" fill="#56717a"/>
+<use href="#b" transform="translate(806 342)"/>
+<g transform="translate(990 688)"><path d="M-23 24c0-34 46-34 46 0v12h-46z" fill="#1f7fb5"/><path d="M-5-6H5V6H-5z" fill="#b97a56"/><circle cy="-16" r="14" fill="#c98a64"/><path d="M-15-15c-3-24 33-24 30 0-6-3-9-8-12-9-4 4-12 4-18 9z" fill="#3a2420"/><circle cx="1" cy="-36" r="7" fill="#3a2420"/><path d="M-3-10q3 3 6 0" stroke="#5b2f22" stroke-width="2" fill="none"/></g>
+<path d="M926 700h150v10H926z" fill="#5f2f1c"/><path d="M934 710h134v38H934z" fill="#8a4a2c"/><path d="M970 686h50l8 14h-66z" fill="#152a30"/><path d="M964 676c0-13 62-13 62 0v8h-16v-6h-30v6h-16z" fill="#152a30"/>
+<g transform="translate(1210 654)"><path d="M-22-6L0-24 22-6" fill="none" stroke="#0f3d46" stroke-width="2.5"/><path d="M-33-6h66v30h-66z" fill="#fff"/><text y="16" text-anchor="middle" font-family="Jost,Futura,sans-serif" font-weight="600" font-size="19" fill="#0f5663">OPEN</text></g>
+<path d="M0 792c160-14 300 4 470-4s330 4 520 0 300-6 450 2v70H0z" fill="#fff"/><path d="M0 826c240-18 470 8 760-4s460 0 680-6v44H0z" fill="#e4eff0"/></svg></footer>
+
+<script>{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,office='';const C=[
+{tab:'New patient',who:'New patient',when:'Tuesday, 9:42 PM',t:['Thanks for calling. I’m an AI assistant. How can I help?','>Hi, I’d like to book a teeth cleaning.','Sure thing. What day works best?','>Thursday at 10, if you have it.','Got it. What name and number should I use?','>Test Caller, 312-555-0100. I’m a new patient.','You’re set for a teeth cleaning, Thursday at ten. Have a good one.'],day:'Thursday',s:[['8:00','Exam, existing patient'],['9:00'],['10:00','*Cleaning, new patient'],['11:00','Crown prep, existing patient'],['12:00']],cap:'Booked while the office was closed.'},
+{tab:'Insurance question',who:'Existing patient',when:'Monday, 12:20 PM',t:['Thanks for calling. I’m an AI assistant. How can I help?','>Do you take my insurance? It’s a PPO.','I can’t confirm your plan, but the office will check it with you. Want me to look for a time?','>Sure. Anything Wednesday afternoon?','I have one or three on Wednesday.','>Three works. It’s Sample Patient, 312-555-0100.','You’re set for an exam, Wednesday at three. Have a good one.'],day:'Wednesday',s:[['12:00'],['1:00'],['2:00','Filling, existing patient'],['3:00','*Exam, existing patient'],['4:00','Cleaning, existing patient']],cap:'It won’t promise coverage. Your team checks the plan before the visit.'},
+{tab:'Emergency',who:'Caller in trouble',when:'Saturday, 11:05 PM',t:['Thanks for calling. I’m an AI assistant. How can I help?','>My face is swelling up and it’s getting hard to swallow.','Please hang up and call 911 now, or go to the nearest emergency room.'],day:'Monday',s:[['8:00'],['9:00','Cleaning, existing patient'],['10:00'],['11:00','Exam, existing patient'],['12:00']],cap:'No visit offered and no advice given. It sends them to 911 right away.'}];
+$('wave').innerHTML=Array.from({length:27},(_,i)=>`<i style="--h:${(.18+.72*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))).toFixed(2)};animation-delay:-${(i*.37%1.3).toFixed(2)}s"></i>`).join('');
+$('tabs').innerHTML=C.map((c,i)=>`<button type="button" id="tab${i}">${c.tab}</button>`).join('');
+const show=(n,play)=>{const c=C[n];[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('who').textContent=c.who;$('when').textContent=c.when;$('cap').textContent=c.cap;
+cur=n;$('talk').innerHTML=c.t.map((x,i)=>`<li style="--i:${i}"${x[0]==='>'?' class="p"':''}>${x.replace(/^>/,'')}</li>`).join('');
+$('cal').innerHTML=`<header><b>${c.day}</b><span>AI bookings calendar</span></header>`+c.s.map(([h,e])=>`<div><time>${h}</time>${!e?'':e[0]==='*'?`<span class="e new" style="--i:${c.t.length}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffcf87"/><path d="M7 12.500l3.500 3.500L17 9" fill="none" stroke="#0f3d46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${e.slice(1)}</span>`:`<span class="e">${e}</span>`}</div>`).join('');
+for(const e of[$('talk'),$('cal')]){e.classList.remove('play');if(play){void e.offsetWidth;e.classList.add('play')}}};
+[...$('tabs').children].forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));show(0,false);
+// put an office's name on the building; index.html?office=Name opens with it already up
+const ctx=document.createElement('canvas').getContext('2d');
+const put=v=>{office=v.replace(/\s+/g,' ').trim().slice(0,32);const t=(office||'Family Dental').toUpperCase(),el=$('name');let z=28;ctx.font=`600 ${z}px Jost,Futura,sans-serif`;const w=ctx.measureText(t).width+t.length*3;if(w>424)z=Math.max(13,z*424/w);el.setAttribute('font-size',z.toFixed(1));el.setAttribute('letter-spacing',(z*.107).toFixed(1));el.setAttribute('y',(220+z*.36).toFixed(1));el.textContent=t;
+$('cardname').textContent=(office||'Your office')+' and CallFlow AI';show(cur,false);$('talk').firstChild.textContent=`Thanks for calling${office?' '+office:''}. I’m an AI assistant. How can I help?`};
+$('sign').addEventListener('submit',e=>{e.preventDefault();put($('office').value);$('office').blur()});
+[...$('tabs').children].forEach(b=>b.addEventListener('click',()=>{$('talk').firstChild.textContent=`Thanks for calling${office?' '+office:''}. I’m an AI assistant. How can I help?`}));
+const q=new URLSearchParams(location.search).get('office');if(q){$('office').value=q.slice(0,32);document.fonts.ready.then(()=>put(q))}
+// the phone cord that ties the three steps together
+const cord=()=>{const W=$('three').clientWidth,p=[...document.querySelectorAll('.pic')],r=$('three').getBoundingClientRect();if(W<700){return}
+let d='';for(let k=0;k<2;k++){const a=p[k].getBoundingClientRect(),b=p[k+1].getBoundingClientRect(),x0=a.right-r.left-6,x1=b.left-r.left+6,y=a.top-r.top+a.height*.5,n=3;d+=`M${x0} ${y}`;for(let t=0;t<=1.001;t+=.02)d+=`L${(x0+(x1-x0)*t+7*Math.sin(t*n*6.283)).toFixed(1)} ${(y+13*(1-Math.cos(t*n*6.283))).toFixed(1)}`}
+document.querySelector('#cord path').setAttribute('d',d)};const ro=new ResizeObserver(cord);ro.observe($('three'));
+// snow
+const cv=$('snow'),g=cv.getContext('2d');let W,H,on=true,F=[];const size=()=>{const q=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);F=Array.from({length:Math.min(130,Math.round(W/9))},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:Math.random()*6}));draw()};
+const draw=()=>{g.clearRect(0,0,W,H);g.fillStyle='#fff';for(const f of F){g.globalAlpha=(.35+f.r*.2)*(f.x<W*.5&&f.y<H*.72?.3:1);g.beginPath();g.arc(f.x,f.y,f.r,0,6.3);g.fill()}};
+let last=0;const tick=t=>{if(on&&!document.hidden){const d=Math.min(50,t-last)/16;for(const f of F){f.y+=f.r*.32*d;f.x+=Math.sin(t/1900+f.s)*.25*d;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}draw()}last=t;requestAnimationFrame(tick)};
+const rs=new ResizeObserver(size);rs.observe(cv);const io=new IntersectionObserver(e=>{on=e[0].isIntersecting});io.observe($('hero'));if(!still)requestAnimationFrame(tick);
+}</script></body></html>

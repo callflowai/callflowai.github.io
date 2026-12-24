@@ -60,6 +60,17 @@ h1{font-size:clamp(40px,4.9vw,66px);letter-spacing:-.012em}h1 span{display:block
 .card header{display:flex;align-items:center;gap:12px;font:600 20px var(--head);color:var(--deep);padding-bottom:16px;border-bottom:2px solid var(--deep)}.card header svg{width:34px}
 .card dl{margin:0}.card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px 0;border-bottom:1px dashed #b9a88b}.card dt{font-size:18px}.card dd{margin:0;font:600 clamp(48px,6.4vw,82px)/1 var(--head);letter-spacing:-.02em}.card dl+p{margin-top:18px}
 
+/* next stops: solid track is built, dashed track is planned */
+.next{background:var(--lamp);--lit:#fff6e2;overflow:hidden}.next .lead{max-width:34em;margin-top:18px;font-size:19px}
+.stops{list-style:none;margin:118px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stops li{position:relative;padding:44px clamp(16px,2.4vw,34px) 0 0}
+.stops li::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--deep) 0 16px,transparent 16px 28px)}
+.stops .now::before{left:-50vw;background:var(--deep)}.stops li:last-child::before{right:auto;width:0}
+.stops li::after{content:"";position:absolute;box-sizing:border-box;left:0;top:-15px;width:38px;height:38px;border-radius:50%;background:#fffaf0;border:7px solid var(--deep)}.stops .now::after{background:var(--brick)}
+.stops span{display:block;font-size:15px;font-weight:600;color:var(--deep)}.stops h3{margin:4px 0 10px}
+.stops svg{position:absolute;left:44px;bottom:100%;width:min(100% - 58px,262px);overflow:visible}.arrive svg{animation:arrive 1.9s cubic-bezier(.12,.7,.2,1) both}@keyframes arrive{from{transform:translateX(-70vw)}}
+.pick{margin-top:52px;font-size:19px;max-width:38em}.pick a{font-weight:600;text-underline-offset:4px}.next a:focus-visible{outline-color:var(--deep)}
+
 /* questions */
 .faq .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px)}
 details{border-top:2px solid var(--deep)}details:last-child{border-bottom:2px solid var(--deep)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;font:600 21px/1.3 var(--head);padding:18px 0}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:13px;height:13px;border:solid var(--brick);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}details p{max-width:42em;padding-bottom:22px}
@@ -69,6 +80,7 @@ footer{position:relative;overflow:hidden;background:linear-gradient(#8fcbd8,#cfe
 footer .t{position:relative;z-index:1;padding:clamp(56px,7vw,96px) max(5vw,20px) 0}footer .t>*{max-width:540px}footer .big{display:block;width:max-content;font:600 clamp(38px,4.6vw,62px)/1.1 var(--head);text-decoration:none;margin:20px 0 10px}footer .big:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}footer .t div{margin-top:26px}
 @media(max-width:1180px){.hero,footer{min-height:0;display:flex;flex-direction:column}.hero nav{order:0}.hero .top{order:1}.hero>svg{order:2}.hero>svg,footer>svg{position:relative;display:block;flex:none;height:clamp(400px,54vw,600px);margin-top:-60px}.top>*{max-width:640px}.moon{display:none}}
 @media(max-width:860px){.stage,.three,.price .w,.faq .w{grid-template-columns:minmax(0,1fr)}nav div a:not(:last-child),#cord{display:none}.phone{max-width:400px;box-shadow:inset 0 0 0 2px #34474d,10px 12px 0 #cfdfe2}.scr{min-height:0}.card{margin-inline:6px 14px}.three{gap:44px}}
+@media(max-width:860px){.stops{margin-top:128px;grid-template-columns:minmax(0,1fr)}.stops li{padding:0 0 40px 52px}.stops li::before,.stops .now::before,.stops li:last-child::before{left:15px;right:auto;top:0;bottom:0;width:8px;height:auto;background:repeating-linear-gradient(var(--deep) 0 14px,transparent 14px 25px)}.stops li.now::before{background:var(--deep)}.stops li:last-child::before{display:none}.stops li:last-child{padding-bottom:0}.stops li::after{top:0}.stops svg{left:0;margin-bottom:28px;width:262px}.stops .now i{position:absolute;left:-50vw;right:-50vw;bottom:calc(100% + 20px);height:8px;background:var(--deep)}.stops .now::before{top:-28px!important}.pick{margin-top:40px}}
 @media(max-width:480px){.btn{font-size:18px;padding:10px 20px 10px 16px;gap:9px;white-space:nowrap}.sign button{padding:0 15px;font-size:16px}.sign input{padding-left:16px;font-size:16px}.tabs button{padding:6px 17px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.train{transform:translateX(120px)}}
 </style></head><body>
@@ -136,8 +148,15 @@ footer .t{position:relative;z-index:1;padding:clamp(56px,7vw,96px) max(5vw,20px)
 <section class="band price" id="price"><div class="w"><div><h2>Try it on your own missed calls first</h2><ul><li>No setup fee. We set it up for you</li><li>No card needed to start</li><li>400 minutes a month included, then 25¢ a minute</li><li>One local person sets it up and makes your changes</li></ul><a class="btn ask" id="ask" href="mailto:hello.callflowai@gmail.com?subject=Free%2030%20days">Ask for the free 30 days</a><p class="tiny">This opens an email to Zaid at hello.callflowai@gmail.com. Please leave out patient details.</p></div>
 <div class="card"><header><svg viewBox="-20 -20 40 44" aria-hidden="true"><use href="#tooth" fill="#0f5663"/></svg><span id="cardname">Your office and CallFlow AI</span></header><dl><div><dt>First 30 days</dt><dd>Free</dd></div><div><dt>Then, each month</dt><dd>$199</dd></div></dl><p>Per location, for any number of dentists. Month to month. The free days start with your first real call. $199 is for our first five offices, for as long as they stay. After that it’s $299.</p></div></div></section>
 
+<section class="band next" id="next"><div class="w"><h2>Next stops on this line</h2><p class="lead">What it does today, and what we plan to add. We don’t give dates, because each one has to pass its test calls first.</p>
+<ol class="stops" id="stops"><li class="now"><i></i><svg viewBox="0 0 316 57" aria-hidden="true"><use href="#car"/><use href="#car" x="160"/></svg><span>Today</span><h3>Answers and books</h3><p>It books visits and takes requests to cancel or move one, in English.</p></li>
+<li><span>Built, not tested yet</span><h3>Spanish and Polish</h3><p>It switches to the caller’s language. A fluent speaker checks it before a patient hears it.</p></li>
+<li><span>Planned</span><h3>Text messages</h3><p>The patient gets a text with their visit time. Phone carriers have to approve us first.</p></li>
+<li><span>Planned</span><h3>Open Dental</h3><p>Bookings go into your own schedule, with no copying over. It’s the first dental software we plan to connect.</p></li></ol>
+<p class="pick">Which one would help your office most? <a id="pick" href="mailto:hello.callflowai@gmail.com?subject=Next%20stop%20for%20our%20office">Tell Zaid</a>. Our first five offices help decide what comes first.</p></div></section>
+
 <section class="band faq"><div class="w"><h2>Straight answers</h2><div>
-<details open><summary>Does it work with Dentrix, Eaglesoft or Open Dental?</summary><p>Not yet, and it can’t see that schedule. You give it a separate Google Calendar with only the times it may fill, and your team confirms each visit and moves it over. That’s why we suggest starting with after-hours calls only.</p></details>
+<details open><summary>Does it work with Dentrix, Eaglesoft or Open Dental?</summary><p>Not yet, and it can’t see that schedule. You give it a separate Google Calendar with only the times it may fill, and your team confirms each visit and moves it over. That’s why we suggest starting with after-hours calls only. Open Dental is the first one we plan to connect.</p></details>
 <details><summary>Are there other costs?</summary><p>For real patients the calendar has to be in a paid Google Workspace account. If you already have one, nothing extra. If not, Google charges about $7 a month per user, billed yearly.</p></details>
 <details><summary>Will patients know it’s an AI?</summary><p>Yes. It says so when it picks up, and again if anyone asks.</p></details>
 <details><summary>What if it’s an emergency?</summary><p>If someone can’t breathe or swallow, or won’t stop bleeding, it tells them to hang up and call 911. It never gives medical advice.</p></details>
@@ -179,6 +198,8 @@ ask();const q=new URLSearchParams(location.search).get('office');if(q){$('office
 const cord=()=>{const W=$('three').clientWidth,p=[...document.querySelectorAll('.pic')],r=$('three').getBoundingClientRect();if(W<700){return}
 let d='';for(let k=0;k<2;k++){const a=p[k].getBoundingClientRect(),b=p[k+1].getBoundingClientRect(),x0=a.right-r.left-6,x1=b.left-r.left+6,y=a.top-r.top+a.height*.5,n=3;d+=`M${x0} ${y}`;for(let t=0;t<=1.001;t+=.02)d+=`L${(x0+(x1-x0)*t+7*Math.sin(t*n*6.283)).toFixed(1)} ${(y+13*(1-Math.cos(t*n*6.283))).toFixed(1)}`}
 document.querySelector('#cord path').setAttribute('d',d)};const ro=new ResizeObserver(cord);ro.observe($('three'));
+// the train pulls in once, when the stops come into view
+if(!still)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('stops').classList.add('arrive');o.disconnect()}},{threshold:.35}).observe($('stops'));
 // snow
 const cv=$('snow'),g=cv.getContext('2d');let W,H,on=true,F=[];const size=()=>{const q=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);F=Array.from({length:Math.min(130,Math.round(W/9))},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:Math.random()*6}));draw()};
 const draw=()=>{g.clearRect(0,0,W,H);g.fillStyle='#fff';for(const f of F){g.globalAlpha=(.35+f.r*.2)*(f.x<W*.5&&f.y<H*.72?.3:1);g.beginPath();g.arc(f.x,f.y,f.r,0,6.3);g.fill()}};
